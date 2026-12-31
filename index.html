@@ -1346,6 +1346,31 @@
   }
 </style>
 
+<style>
+#centroOperativo{margin:0 0 16px;min-width:0;border-color:#cbd5e1}
+#centroOperativo .op-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#centroOperativo h2{margin:0 0 4px;font-size:20px}
+#centroOperativo .op-hint{margin:0;color:#64748b;font-size:12px;line-height:1.5}
+#centroOperativo .op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:9px}
+#centroOperativo .op-filter{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 12px;text-align:left;border:1px solid #d4dce7;background:#f8fafc;color:#334155;border-radius:12px}
+#centroOperativo .op-filter[aria-pressed="true"]{border-color:#2563eb;background:#eff6ff;box-shadow:inset 0 0 0 1px #2563eb;color:#1e40af}
+#centroOperativo .op-filter:focus-visible,#centroOperativo .op-detail:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#centroOperativo .op-filter strong{font-size:23px;line-height:1.15;color:#0f172a}
+#centroOperativo .op-filter[data-op-kind="atrasados"] strong{color:#b91c1c}
+#centroOperativo .op-filter[data-op-kind="listos"] strong{color:#047857}
+#centroOperativo .op-filter span{font-size:12px;font-weight:700;white-space:normal}
+#centroOperativo .op-filter small{font-size:11px;color:#475569;white-space:normal;overflow-wrap:anywhere}
+#centroOperativo .op-list{margin-top:12px;list-style:none;padding:0;margin-bottom:0}
+#centroOperativo .op-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,auto) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0}
+#centroOperativo .op-order{min-width:0;overflow-wrap:anywhere;color:#0f172a}
+#centroOperativo .op-order small,#centroOperativo .op-date small{display:block;font-size:12px;color:#64748b;line-height:1.4;margin-top:4px}
+#centroOperativo .op-date{font-size:13px;font-weight:700}
+#centroOperativo .op-empty{color:#64748b;padding:12px 0;font-size:13px}
+#centroOperativo .op-detail{padding:7px 12px;white-space:nowrap;font-size:12px}
+#centroOperativo .op-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+#centroOperativo .op-status{font-weight:700;line-height:1.4;font-size:12px}
+@media(max-width:560px){#centroOperativo .op-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#centroOperativo .op-row{grid-template-columns:minmax(0,1fr) auto}#centroOperativo .op-date{grid-row:2;grid-column:1}#centroOperativo .op-detail{grid-column:2;grid-row:1/3}#centroOperativo .op-filter{padding:10px}}
+</style>
 </head>
 <body>
 <div id="loginView" class="login-wrap">
@@ -1380,6 +1405,20 @@
     <div class="sync-cloud-bar" aria-live="polite"><span id="syncEstadoCloud" class="sync-cloud-label muted">Conectando…</span><button type="button" id="btnSincronizarCloud" class="secondary">Sincronizar</button></div>
     <section id="dashboardPage" class="page">
       <div class="page-header"><div><h1>Dashboard</h1><p id="dashboardPeriodLabel" class="hint"></p></div></div>
+      <section id="centroOperativo" class="panel" aria-labelledby="opTitulo">
+        <div class="op-head"><div><h2 id="opTitulo">Centro operativo</h2><p class="op-hint">Qué requiere atención ahora · incluye todo el historial, no solo el período financiero.</p></div><span id="opFreshness" class="op-status muted" role="status">Esperando sincronización…</span></div>
+        <div class="op-grid" role="group" aria-label="Prioridades operativas">
+          <button type="button" class="op-filter" data-op-kind="atrasados" aria-pressed="true"><span>Entregas atrasadas</span><strong id="op-atrasados">—</strong><small>Fecha comprometida vencida</small></button>
+          <button type="button" class="op-filter" data-op-kind="hoy" aria-pressed="false"><span>Entregas de hoy</span><strong id="op-hoy">—</strong><small>Confirmadas y abiertas</small></button>
+          <button type="button" class="op-filter" data-op-kind="listos" aria-pressed="false"><span>Listos para entregar</span><strong id="op-listos">—</strong><small>Fabricación completada</small></button>
+          <button type="button" class="op-filter" data-op-kind="datos" aria-pressed="false"><span>Datos por completar</span><strong id="op-datos">—</strong><small>Fecha, dirección o comuna</small></button>
+          <button type="button" class="op-filter" data-op-kind="cobros" aria-pressed="false"><span>Saldo registrado</span><strong id="op-cobros">—</strong><small id="opCobrosTotal">Pedidos con saldo positivo</small></button>
+          <button type="button" class="op-filter" data-op-kind="cotizaciones" aria-pressed="false"><span>Cotizaciones abiertas</span><strong id="op-cotizaciones">—</strong><small>Revisar seguimiento</small></button>
+        </div>
+        <ul id="opLista" class="op-list" aria-label="Pedidos de la prioridad seleccionada"></ul>
+        <div class="op-foot"><span id="opResumen" class="op-hint" aria-live="polite">Esperando pedidos.</span><button type="button" id="opVerMas" class="secondary hidden">Ver más</button></div>
+        <p class="op-hint">Las categorías pueden coincidir; una alerta no cambia el estado ni la fecha de un pedido.</p>
+      </section>
       <div class="filters" id="dashboardPeriodFilters">
         <div><label>Desde</label><input id="dashboardDesde" type="date"></div>
         <div><label>Hasta</label><input id="dashboardHasta" type="date"></div>
@@ -1940,6 +1979,7 @@ const IDLE_RESUBSCRIBE_MS=5*60*1000;
 function onlineNow(){return typeof navigator === 'undefined' || navigator.onLine!==false;}
 function syncBanner(message='',tone='muted'){
   const el=$('syncEstadoCloud');if(el){el.textContent=message;el.className='sync-cloud-label '+tone;}
+  updateOperationalFreshness();
 }
 function paintConnectionState(){
   if(!currentUser) return syncBanner('Sesión cerrada. Ingresa para continuar.','warn');
@@ -1960,7 +2000,7 @@ function schedulePedidosRetry(){
 function clearSessionData(){
   orderCacheById.clear();pedidos=[];clientes=[];gastos=[];vendedores=[];repartidores=[];pedidosSeleccionados.clear();
   ['tablaPedidos','tablaClientes','tablaReportePedidos','tablaHoy','tablaGastos','tablaComisiones','tablaReporteRepartidores','tablaRepartidoresAdmin'].forEach(id=>{const e=$(id);if(e)e.innerHTML='';});
-  closePedidoInfoModal();
+  closePedidoInfoModal();clearOperationalCenter();
 }
 function checkCloudWriteReady(){
  if(!cloudReady||!currentUser||!onlineNow()||!ordersReady||!referencesReady){paintConnectionState();setStatus('Sin conexión confirmada. Los cambios no se enviaron; sincroniza antes de volver a intentar.','warn');return false;}
@@ -3007,8 +3047,84 @@ function loadVendedoresUI(){
   document.querySelectorAll('.btn-edit-vendedor').forEach(b => b.onclick = () => editVendedor(b.dataset.id));
   document.querySelectorAll('.btn-delete-vendedor').forEach(b => b.onclick = () => removeVendedor(b.dataset.id));
 }
+// Centro de prioridades: derivación local, sin consultas ni escrituras adicionales.
+const OP_KINDS=['atrasados','hoy','listos','datos','cobros','cotizaciones'];
+const OP_OPEN_STATES=new Set(['Agendado','En diseño','En producción','Completado','En traslado']);
+const OP_DATE=/^\d{4}-\d{2}-\d{2}$/;
+let opKind='atrasados',opLimit=8;
+function opDate(value){
+  if(typeof value!=='string'||!OP_DATE.test(value))return '';
+  const dt=new Date(value+'T12:00:00Z');return Number.isFinite(dt.getTime())&&dt.toISOString().slice(0,10)===value?value:'';
+}
+function opMoney(value){
+  const amount=Number(value);return Number.isFinite(amount)&&amount>0?amount:0;
+}
+function opMissing(p,entrega=opDate(p.fechaEntrega)){
+  const missing=[];
+  if(!entrega)missing.push('fecha');
+  if(p.tipoEntrega==='Delivery'){
+    if(!String(p.direccion||'').trim())missing.push('dirección');
+    if(!String(p.comuna||'').trim())missing.push('comuna');
+  }
+  if(!['Delivery','Retiro'].includes(p.tipoEntrega))missing.push('modalidad');
+  return missing;
+}
+function buildOperationalPriorities(records,hoy,selected){
+  const out=Object.fromEntries(OP_KINDS.map(k=>[k,[]]));let saldoTotal=0;const dates=new Map();
+  for(const p of records){
+    const entrega=opDate(p.fechaEntrega),open=OP_OPEN_STATES.has(p.estado),saldo=opMoney(p.saldo),missing=open?opMissing(p,entrega):[];
+    dates.set(p,selected==='cotizaciones'?opDate(p.fechaIngreso):entrega);
+    if(open){
+      if(entrega&&entrega<hoy)out.atrasados.push(p);
+      if(entrega===hoy)out.hoy.push(p);
+      if(p.estado==='Completado')out.listos.push(p);
+      if(missing.length)out.datos.push(p);
+    }
+    if(p.estado==='Cotización')out.cotizaciones.push(p);
+    if((open||['Entregado','Retirado'].includes(p.estado))&&saldo>0){out.cobros.push(p);saldoTotal+=saldo;}
+  }
+  const orderNum=(a,b)=>(Number(a.numeroPedido)||0)-(Number(b.numeroPedido)||0);
+  const byDate=(a,b)=>(dates.get(a)||'9999-12-31').localeCompare(dates.get(b)||'9999-12-31')||orderNum(a,b);
+  if(selected==='cobros')out.cobros.sort((a,b)=>opMoney(b.saldo)-opMoney(a.saldo)||orderNum(a,b));
+  else if(out[selected])out[selected].sort(byDate);
+  return {out,saldoTotal};
+}
+function updateOperationalFreshness(){
+  const el=$('opFreshness');if(!el)return;
+  if(!currentUser){el.textContent='Sesión cerrada';el.className='op-status muted';return;}
+  if(!ordersReady||!onlineNow()){el.textContent=ordersLoaded?'Datos sin confirmar · sincronizando':'Esperando sincronización…';el.className='op-status warn';return;}
+  el.textContent='Pedidos sincronizados';el.className='op-status ok';
+}
+function clearOperationalCenter(){
+  opKind='atrasados';opLimit=8;for(const k of OP_KINDS){if($('op-'+k))$('op-'+k).textContent='—';}
+  if($('opLista'))$('opLista').replaceChildren();
+  if($('opResumen'))$('opResumen').textContent='Esperando pedidos.';
+  if($('opCobrosTotal'))$('opCobrosTotal').textContent='Pedidos con saldo positivo';
+  $('opVerMas')?.classList.add('hidden');
+  $('centroOperativo')?.querySelectorAll('[data-op-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opKind===opKind)));
+  updateOperationalFreshness();
+}
+function renderOperationalCenter(){
+  if(!renderPageVisible('dashboardPage')||!$('centroOperativo'))return;
+  updateOperationalFreshness();
+  if(!currentUser||!ordersLoaded)return;
+  const {out,saldoTotal}=buildOperationalPriorities(pedidos,today(),opKind);
+  for(const k of OP_KINDS)$('op-'+k).textContent=String(out[k].length);
+  $('opCobrosTotal').textContent=money(saldoTotal)+' por revisar';
+  const rows=out[opKind];
+  const dateLabel=p=>opKind==='cotizaciones'?opDate(p.fechaIngreso):opDate(p.fechaEntrega);
+  $('opLista').innerHTML=rows.slice(0,opLimit).map(p=>{
+    const date=dateLabel(p),original=opDate(p.fechaEntregaOriginal),missing=opKind==='datos'?opMissing(p).join(', '):'';
+    const secondary=opKind==='cobros'?'Saldo '+money(opMoney(p.saldo)):missing?'Falta: '+missing:original&&original!==date&&opKind!=='cotizaciones'?'Fecha original: '+original:p.tipoEntrega||'Modalidad sin registrar';
+    return '<li class="op-row"><div class="op-order"><strong>#'+escapeHtml(String(p.numeroPedido||'—'))+' · '+escapeHtml(p.cliente||'Sin cliente')+'</strong><small>'+escapeHtml(p.estado||'Sin estado')+'</small></div><div class="op-date">'+escapeHtml(date||'Sin fecha')+'<small>'+escapeHtml(secondary)+'</small></div><button class="op-detail secondary" data-op-id="'+escapeHtml(p.id)+'" type="button">Ver orden</button></li>';
+  }).join('')||'<li class="op-empty">No hay pedidos registrados en esta categoría.</li>';
+  $('opResumen').textContent=rows.length?('Mostrando '+Math.min(opLimit,rows.length)+' de '+rows.length+' órdenes'):'0 órdenes';
+  $('opVerMas').classList.toggle('hidden',rows.length<=opLimit);
+  $('centroOperativo').querySelectorAll('[data-op-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opKind===opKind)));
+}
 function renderDashboard(){
   if (!renderPageVisible('dashboardPage')) return;
+  renderOperationalCenter();
   const { desde, hasta } = getActivePeriodRange();
   const pedidosMes = pedidos.filter(p => isDateInRange(getPedidoPeriodoDate(p), desde, hasta));
   const gastosMes = gastos.filter(g => isDateInRange(g.fecha || '', desde, hasta));
@@ -4943,7 +5059,7 @@ function asistenteMostrar(texto){
 }
 
 function asistentePedidoCerrado(p){
-  return ['Entregado','Retirado','Completado','Cancelado'].includes(p.estado);
+  return ['Entregado','Retirado','Cancelado'].includes(p.estado);
 }
 
 function asistentePedidoOperativo(p){
@@ -5065,6 +5181,12 @@ function bindAsistentePA(){
 }
 
 function bind(){
+  $('centroOperativo')?.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(OP_KINDS.includes(b.dataset.opKind)){opKind=b.dataset.opKind;opLimit=8;renderOperationalCenter();}
+    else if(b.id==='opVerMas'){opLimit+=8;renderOperationalCenter();}
+    else if(b.dataset.opId&&currentUser&&ordersLoaded)viewPedidoInfo(b.dataset.opId);
+  });
   $('btnSincronizarCloud')?.addEventListener('click',()=>resumeCloudSync('manual',true));
   window.addEventListener('offline',()=>{ordersReady=false;if(pedidoDraftDirty)savePedidoDraft();paintConnectionState();});
   window.addEventListener('online',()=>resumeCloudSync('online',true));
