@@ -2123,7 +2123,10 @@ async function initCloud(){
           marketingReadAllowed = marketingWriteAllowed = false;
           try {
             const claims=(await user.getIdTokenResult()).claims || {};
-            marketingWriteAllowed=claims.marketing_admin===true;
+            // La regla vigente de Firestore autoriza exactamente esta identidad firmada.
+            // No se habilita por la UI ni se otorgan claims nuevos. Mantener en sincronía con las reglas.
+            const companyOwnerAllowed=claims.email==='proacril.cl@gmail.com' && currentUser==='proacril.cl@gmail.com';
+            marketingWriteAllowed=claims.marketing_admin===true || companyOwnerAllowed;
             marketingReadAllowed=marketingWriteAllowed || claims.marketing_read===true;
           } catch(error){ console.warn('No fue posible verificar el rol de marketing.'); }
           syncMarketingAccessUI();
