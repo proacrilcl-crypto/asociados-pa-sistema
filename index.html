@@ -49,12 +49,15 @@
     .pedido-desc-popup{user-select:text;-webkit-user-select:text}
     .pedido-desc-text{white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
     .pedido-desc-copy{padding:7px 10px;font-size:12px;border-radius:10px}
-    .pedido-image-wrap{margin-top:10px}
-    .pedido-image-thumb{max-width:100%;max-height:170px;border:1px solid var(--line);border-radius:10px;display:block}
+    .pedido-image-wrap{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;min-width:0}
+    .pedido-image-wrap figure,.image-preview-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+    .pedido-image-wrap a{display:block;max-width:100%;color:inherit;font-size:12px;overflow-wrap:anywhere}
+    .pedido-image-thumb,.image-preview-box img{display:block;width:100%;max-height:170px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
     .image-preview-box{display:none;margin-top:8px}
-    .image-preview-box.visible{display:block}
-    .image-preview-box img{max-width:210px;max-height:140px;border:1px solid var(--line);border-radius:12px;display:block}
-    .image-preview-actions{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .image-preview-box.visible{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+    .image-preview-card button{width:100%;padding:7px 10px!important;font-size:12px!important}
+    .image-preview-card span,.pedido-image-wrap figcaption{font-size:12px;color:#475569;overflow-wrap:anywhere}
+    .pedido-image-empty{padding:10px;font-size:12px;color:#475569}
     .small-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.small-card h4{margin:0 0 8px;font-size:14px}.small-card p{margin:0;font-size:22px;font-weight:700}.section-title{margin:18px 0 10px;font-size:18px}
 
     /* Asistente flotante estilo marketplace */
@@ -1222,6 +1225,46 @@
 </style>
 
 
+<style id="pa-descripcion-responsive-v4">
+  /* Descripción multilínea; los importes siguen en su campo y se leen sin desplazamiento horizontal. */
+  #nuevoPedidoPage .cotizacion-items-box{min-width:0;container-type:inline-size}
+  #nuevoPedidoPage .cotizacion-items-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+  #nuevoPedidoPage .cotizacion-items-table td{min-width:0;vertical-align:top;height:auto!important;max-height:none!important}
+  #nuevoPedidoPage .cotizacion-items-table .qty-col{width:10%}
+  #nuevoPedidoPage .cotizacion-items-table .money-col,#nuevoPedidoPage .cotizacion-items-table .total-col{width:15%}
+  #nuevoPedidoPage .cotizacion-items-table .action-col{width:12%}
+  #nuevoPedidoPage .cotizacion-items-table td input,#nuevoPedidoPage .cotizacion-item-total{min-width:0;max-width:100%}
+  #nuevoPedidoPage .cot-item-desc{display:block;width:100%;min-width:0;max-width:100%;min-height:86px!important;height:auto;field-sizing:content;resize:vertical;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;padding:10px 12px;border-color:#ddd0c2;font-family:inherit;font-size:14px}
+  #nuevoPedidoPage .cot-item-desc:focus{outline:2px solid #0f6bff;outline-offset:1px}
+  #nuevoPedidoPage .cotizacion-items-table .btn-remove-cot-item{max-width:100%;padding:9px 7px!important;white-space:normal}
+  @container(max-width:760px){
+    #nuevoPedidoPage .cotizacion-items-table,#nuevoPedidoPage .cotizacion-items-table tbody{display:block;width:100%}
+    #nuevoPedidoPage .cotizacion-items-table thead{display:none}
+    #nuevoPedidoPage .cotizacion-item-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:12px 0;border-bottom:1px solid #eadfd5}
+    #nuevoPedidoPage .cotizacion-item-row td{display:block;width:auto!important;border:0;padding:0;min-width:0;height:auto!important;min-height:0!important;max-height:none!important;align-self:start}
+    #nuevoPedidoPage .cotizacion-item-row td:first-child{grid-column:1/-1}
+    #nuevoPedidoPage .cotizacion-item-row td::before{content:attr(data-label);display:block;margin-bottom:5px;color:#66564b;font-size:11px;font-weight:700;text-transform:uppercase}
+    #nuevoPedidoPage .cotizacion-item-row .action-col{text-align:right}
+  }
+  @media(max-width:760px){
+    #nuevoPedidoPage .cotizacion-items-table,#nuevoPedidoPage .cotizacion-items-table tbody{display:block;width:100%}
+    #nuevoPedidoPage .cotizacion-items-table thead{display:none}
+    #nuevoPedidoPage .cotizacion-item-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:12px 0;border-bottom:1px solid #eadfd5}
+    #nuevoPedidoPage .cotizacion-item-row td{display:block;width:auto!important;border:0;padding:0;min-width:0;height:auto!important;min-height:0!important;max-height:none!important;align-self:start}
+    #nuevoPedidoPage .cotizacion-item-row td:first-child{grid-column:1/-1}
+    #nuevoPedidoPage .cotizacion-item-row td::before{content:attr(data-label);display:block;margin-bottom:5px;color:#66564b;font-size:11px;font-weight:700;text-transform:uppercase}
+  }
+  @media(max-width:760px){
+    body:has(#nuevoPedidoPage:not(.hidden)) #asistenteFlotante:not(.open) .assistant-launcher{box-sizing:border-box!important;width:42px!important;height:42px!important;padding:0!important;justify-content:center!important;gap:0!important;font-size:0!important}
+    body:has(#nuevoPedidoPage:not(.hidden)) #asistenteFlotante:not(.open){right:10px!important;bottom:10px!important}
+  }
+  .pedido-desc-wrap:focus-within .pedido-desc-popup{display:block}
+  .pedido-desc-popup{width:min(460px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(55vh,500px);overflow-y:auto;text-align:left}
+  .pedido-desc-text,.pa-info-item.descripcion-amplia .pa-info-value{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.55!important}
+  .pa-info-item.descripcion-amplia{min-height:0!important}
+  .pa-info-item.descripcion-amplia .pa-info-value{min-height:0!important}
+</style>
+
 <style id="pa-empresa-config-style">
   #empresaPage .empresa-config-card{max-width:1050px;margin:0 auto}
   #empresaPage .empresa-logo-panel{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fbff}
@@ -1525,6 +1568,20 @@
         </div>
         <div><label>Tipo de entrega</label><select id="tipoEntrega"><option value="Retiro">Retiro</option><option value="Delivery">Delivery</option></select></div>
         <div><label>Vendedor</label><select id="vendedor"></select></div>
+        <div class="full panel" id="origenComercialPanel">
+          <h2 class="section-title">Origen comercial · marketing</h2>
+          <p class="hint">Completar solo si consta en la consulta; origen desconocido no es una venta pagada. No ingreses nombres, teléfonos ni RUT en identificadores.</p>
+          <div class="form-grid">
+            <div><label for="mktMarca">Marca</label><select id="mktMarca"><option>Desconocida</option><option>AcrilGrup</option><option>Proacril</option><option>Acril Studio</option></select></div>
+            <div><label for="mktCanal">Canal</label><select id="mktCanal"><option>Desconocido</option><option>Instagram</option><option>WhatsApp</option><option>Web</option><option>Mercado Libre</option><option>Mercado Público</option><option>Venta directa</option><option>Otro</option></select></div>
+            <div><label for="mktFuente">Procedencia</label><select id="mktFuente"><option>Desconocida</option><option>Pagada</option><option>Orgánica</option><option>Referido</option><option>Recompra</option><option>Otro</option></select></div>
+            <div><label for="mktHilo">ID conversación (opcional)</label><input id="mktHilo" maxlength="120" placeholder="ID del hilo, no número telefónico"></div>
+            <div><label for="mktFechaContacto">Fecha primer contacto</label><input id="mktFechaContacto" type="date"></div>
+            <div><label for="mktCampana">ID campaña (si comprobado)</label><input id="mktCampana" maxlength="120"></div>
+            <div><label for="mktAnuncio">ID anuncio (si comprobado)</label><input id="mktAnuncio" maxlength="120"></div>
+            <div><label for="mktPost">Código publicación promocionada</label><input id="mktPost" maxlength="120" placeholder="Código de publicación"></div>
+          </div>
+        </div>
         <div class="full"><label>Dirección</label><input id="direccion" autocomplete="street-address"></div>
         <div><label>Comuna</label><input id="comuna"></div>
         <div><label>Referencia</label><input id="referencia"></div>
@@ -1558,16 +1615,13 @@
           </div>
         </div>
         <div class="full">
-          <label>Adjuntar imagen del pedido (opcional)</label>
-          <input id="imagenPedidoFile" type="file" accept="image/*">
+          <label for="imagenPedidoFile">Adjuntar imágenes del pedido (opcional)</label>
+          <input id="imagenPedidoFile" type="file" accept="image/*" multiple aria-describedby="imagenPedidoHint imagenPedidoCount">
           <input id="imagenPedidoData" type="hidden">
-          <div id="imagenPreviewBox" class="image-preview-box">
-            <img id="imagenPreview" alt="Vista previa">
-            <div class="image-preview-actions">
-              <button type="button" id="btnQuitarImagen" class="danger">Quitar imagen</button>
-              <span class="hint">La imagen se comprimirá automáticamente.</span>
-            </div>
-          </div>
+          <input id="imagenesPedidoAdicionalesData" type="hidden" value="[]">
+          <p id="imagenPedidoHint" class="hint">Hasta 6 imágenes. Puedes añadir varias a la vez o en distintas tandas; se comprimen automáticamente.</p>
+          <p id="imagenPedidoCount" class="hint" role="status">0 de 6 imágenes</p>
+          <div id="imagenPreviewBox" class="image-preview-box" aria-label="Vistas previas de imágenes del pedido"></div>
         </div>
         <div><label>Fecha ingreso</label><input id="fechaIngreso" type="date" required></div>
         <div><label>Fecha entrega</label><input id="fechaEntrega" type="date" required></div>
@@ -1584,7 +1638,7 @@
         <div><label>Total sin IVA</label><input id="totalPedido" readonly></div>
         <div><label>Saldo</label><input id="saldoPendiente" readonly></div>
         <div class="full"><label>Observaciones para cotización</label><textarea id="observacionesCotizacion" placeholder="Ejemplo: Cotización válida por 5 días hábiles. Inicio de fabricación con confirmación de abono. Producto fabricado a medida según requerimiento del cliente."></textarea></div>
-        <div class="full button-row"><button type="button" id="btnDescargarCotizacion">Descargar cotización</button><button type="submit">Guardar pedido</button><button type="button" id="btnCancelarEdicion" class="secondary hidden">Cancelar edición</button></div>
+        <div class="full button-row"><button type="button" id="btnDescargarCotizacion">Guardar y descargar cotización</button><button type="submit">Guardar pedido</button><button type="button" id="btnCancelarEdicion" class="secondary hidden">Cancelar edición</button></div>
       </form>
       <p class="hint">El IVA se calcula aparte al marcarlo y no se suma al monto disponible real. Los ingresos disponibles solo consideran el total sin IVA en pedidos Entregado o Retirado.</p>
     </section>
@@ -1634,7 +1688,7 @@
         <div><label>Desde</label><input id="reporteDesde" type="date"></div>
         <div><label>Hasta</label><input id="reporteHasta" type="date"></div>
         <div><label>Vendedor</label><select id="reporteVendedor"><option value="">Todos</option></select></div>
-        <div class="filter-actions"><button id="btnGenerarReporte">Generar</button><button id="btnLimpiarReporte" class="secondary">Limpiar</button></div>
+        <div class="filter-actions"><button id="btnGenerarReporte">Generar</button><button type="button" class="secondary" id="btnMantenimientoDatos" disabled>Inicializar / migrar clientes (manual)</button><button id="btnLimpiarReporte" class="secondary">Limpiar</button></div>
       </div>
       <div class="report-grid">
         <div class="small-card"><h4>Órdenes ingresadas</h4><p id="repIngresadas">0</p></div>
@@ -1645,6 +1699,10 @@
         <div class="small-card"><h4>Completadas</h4><p id="repCompletadas">0</p></div>
       </div>
       <div class="panel">
+        <h2 class="section-title">Marketing y conciliación</h2>
+        <p class="hint">La exportación contiene únicamente referencias, importes y estados del período filtrado. No escribe pedidos ni incluye nombres, direcciones, emails o teléfonos. Un saldo de cero no es por sí solo una compra conciliada.</p>
+        <div class="button-row"><button type="button" id="btnExportMarketing" disabled>Descargar CSV de marketing</button><button type="button" class="secondary" id="btnConciliarMarketing" disabled>Conciliar pago por folio</button></div>
+        <p class="hint" id="mktExportStatus"></p>
         <h2 class="section-title">Resumen por vendedor</h2>
         <div class="table-wrap">
           <table>
@@ -1753,7 +1811,7 @@
   </div>
 
   <div id="asistenteFlotante" class="assistant-floating">
-    <button type="button" id="btnAsistenteToggle" class="assistant-launcher">
+    <button type="button" id="btnAsistenteToggle" class="assistant-launcher" aria-label="Abrir asistente AcrilGrup">
       <span class="dot"></span> Asistente AcrilGrup
     </button>
 
@@ -1799,6 +1857,7 @@
 </div>
 
 <script type="module">
+import { normalizeMarketing, attributionLabel, sameOpportunity, marketingCsv, orderGross, canVerifyFullPayment, paymentStatus } from "./marketing.mjs";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, setDoc, getDoc, onSnapshot,
@@ -1857,7 +1916,15 @@ if (empresaLocalInicial) empresaConfig = { ...empresaConfig, ...empresaLocalInic
 
 let numeroActual = 1;
 let isAdmin = false;
+let marketingReadAllowed = false;
+let marketingWriteAllowed = false;
+function syncMarketingAccessUI(){
+  if($('btnExportMarketing')) $('btnExportMarketing').disabled = !marketingReadAllowed;
+  if($('btnConciliarMarketing')) $('btnConciliarMarketing').disabled = !marketingWriteAllowed;
+  if($('btnMantenimientoDatos')) $('btnMantenimientoDatos').disabled = !marketingWriteAllowed;
+}
 let currentUser = null;
+let pedidoDraftOwner = '';
 let db = null;
 let auth = null;
 let cloudReady = false;
@@ -1866,7 +1933,20 @@ let unsubscribePedidos = null;
 // Puente seguro para que el chat IA pueda leer los pedidos cargados por Firebase
 // sin tocar la lógica principal del sistema.
 window.PA_getPedidosContext = function(){
-  return Array.isArray(pedidos) ? pedidos : [];
+  // El contexto externo nunca debe incluir imágenes, datos de clientes ni textos libres.
+  // El asistente conserva el folio y un resumen operativo; no necesita el documento completo.
+  const safeNumber = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+  const allowedStates = new Set(['Cotización','Agendado','En diseño','En producción','Completado','En traslado','Entregado','Retirado','Cancelado']);
+  const dateOnly = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) ? String(value) : '';
+  return (Array.isArray(pedidos) ? pedidos : []).map(p => ({
+    numeroPedido:safeNumber(p.numeroPedido),
+    estado:allowedStates.has(p.estado) ? p.estado : 'Sin estado',
+    fechaIngreso:dateOnly(p.fechaIngreso),
+    fechaEntrega:dateOnly(p.fechaEntrega),
+    tipoEntrega:['Delivery','Retiro'].includes(p.tipoEntrega) ? p.tipoEntrega : 'No indicado',
+    totalConIva:safeNumber(p.totalConIva),total:safeNumber(p.total),
+    abono:safeNumber(p.abono),saldo:safeNumber(p.saldo)
+  }));
 };
 window.PA_getGastosContext = function(){
   return Array.isArray(gastos) ? gastos : [];
@@ -2034,21 +2114,36 @@ async function initCloud(){
       try {
         if (user) {
           currentUser = (user.email || '').toLowerCase();
+          const nextDraftOwner=String(user.uid || currentUser || '');
+          const draftAccountChanged=nextDraftOwner!==pedidoDraftOwner;
+          if(draftAccountChanged){clearTimeout(pedidoDraftTimer);pedidoDraftOwner=nextDraftOwner;}
           isAdmin = true;
+          // El rol legado de la interfaz no autoriza exportaciones ni conciliaciones.
+          // Firebase debe entregar claims firmadas y hacer cumplir reglas del servidor.
+          marketingReadAllowed = marketingWriteAllowed = false;
+          try {
+            const claims=(await user.getIdTokenResult()).claims || {};
+            marketingWriteAllowed=claims.marketing_admin===true;
+            marketingReadAllowed=marketingWriteAllowed || claims.marketing_read===true;
+          } catch(error){ console.warn('No fue posible verificar el rol de marketing.'); }
+          syncMarketingAccessUI();
           $('userInfoLabel').textContent = `${currentUser} · Administrador`;
           applyRoleUI();
           $('loginView').classList.add('hidden');
           $('appView').classList.remove('hidden');
-          await ensureInitialData();
           await loadAllFromCloud();
+          if(draftAccountChanged && pedidoDraftOwner){resetPedidoForm();restorePedidoDraft();}
           startPedidosRealtime();
           switchPage('dashboardPage');
           $('loginMsg').textContent = '';
           setStatus('Conectado a la nube correctamente.', 'ok');
         } else {
           if (unsubscribePedidos) { unsubscribePedidos(); unsubscribePedidos = null; }
+          clearTimeout(pedidoDraftTimer);pedidoDraftOwner='';resetPedidoForm();
           currentUser = null;
           isAdmin = false;
+          marketingReadAllowed = marketingWriteAllowed = false;
+          syncMarketingAccessUI();
           $('userInfoLabel').textContent = 'Sin sesión';
           applyRoleUI();
           $('appView').classList.add('hidden');
@@ -2129,8 +2224,7 @@ async function loadAllFromCloud(){
       clientes = Array.isArray(storedClientesMeta) ? storedClientesMeta.map(c => ({ ...c })) : [];
     }
   }
-  await ensureClientesFromPedidos();
-  await actualizarFechasDePedidosAtrasados();
+      // Carga de solo lectura: no migrar clientes ni reprogramar pedidos implícitamente.
   const meta = metaSnap.docs.find(d => d.id === 'meta');
   const empresaDoc = metaSnap.docs.find(d => d.id === 'empresa');
   const empresaEnMeta = meta?.data()?.empresaConfig;
@@ -2208,7 +2302,7 @@ function switchPage(id){
   document.querySelector(`.nav-btn[data-page="${id}"]`)?.classList.add('active');
   if (id === 'empresaPage') loadEmpresaConfigUI();
   if (id === 'clientesPage') renderClientes();
-  if (id === 'nuevoPedidoPage') loadClientesUI();
+  if (id === 'nuevoPedidoPage') { loadClientesUI(); requestAnimationFrame(fitCotizacionDescriptions); }
 }
 function setDefaultDates(){
   $('fechaIngreso').value = today();
@@ -2795,7 +2889,7 @@ function renderDashboard(){
   if ($('dashboardPeriodLabel')) $('dashboardPeriodLabel').textContent = getCurrentPeriodLabel();
 
   $('tablaHoy').innerHTML = pedidosHoy.map(p => `
-    <tr><td>${String(p.numeroPedido).padStart(2,'0')}</td><td>${p.cliente}</td><td>${p.descripcion}</td><td><span class="badge ${estadoClass(p.estado)}">${p.estado}</span></td><td>${p.fechaEntrega}</td></tr>
+    <tr><td>${String(p.numeroPedido).padStart(2,'0')}</td><td>${p.cliente}</td><td style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px">${escapeHtml(p.descripcion || '')}</td><td><span class="badge ${estadoClass(p.estado)}">${p.estado}</span></td><td>${p.fechaEntrega}</td></tr>
   `).join('') || '<tr><td colspan="5">Sin pedidos para hoy</td></tr>';
 }
 function pedidoMatchesFilters(p){
@@ -2887,12 +2981,12 @@ function renderPedidos(){
   $('pedidosFiltradosTotal').textContent = money(filtrados.reduce((acc,p)=>acc + Number(p.total||0), 0));
   $('tablaPedidos').innerHTML = filtrados.map(p => {
     const locked = LOCKED_STATES.includes(p.estado);
-    const imagenHtml = p.imagenPedido ? `<div class="pedido-image-wrap"><a href="${p.imagenPedido}" target="_blank" rel="noopener"><img src="${p.imagenPedido}" alt="Imagen pedido" class="pedido-image-thumb"></a></div>` : '';
+    const imagenHtml = pedidoPhotoGalleryHtml(p);
     return `<tr>
       <td class="center"><input type="checkbox" class="pedido-select-check" data-id="${p.id}" ${pedidosSeleccionados.has(p.id)?'checked':''} aria-label="Seleccionar orden ${p.numeroPedido}"></td>
       <td class="num-cell">${String(p.numeroPedido).padStart(2,'0')}</td>
       <td class="cliente-cell">${p.cliente}</td>
-      <td class="center"><div class="pedido-desc-wrap"><span class="pedido-desc-btn">VER DESCRIPCIÓN</span><div class="pedido-desc-popup"><div class="pedido-desc-text">${p.descripcion || (Array.isArray(p.items) ? p.items.map(i => i.descripcion).filter(Boolean).join(' · ') : '')}</div><button type="button" class="secondary pedido-desc-copy" data-text="${encodeURIComponent(p.descripcion || '')}">Copiar texto</button>${imagenHtml}</div></div></td>
+      <td class="center"><div class="pedido-desc-wrap"><button type="button" class="pedido-desc-btn" data-id="${escapeHtml(p.id)}" aria-label="Ver descripción completa">VER DESCRIPCIÓN</button><div class="pedido-desc-popup"><div class="pedido-desc-text">${escapeHtml(p.descripcion || (Array.isArray(p.items) ? p.items.map(i => i.descripcion).filter(Boolean).join('\n') : ''))}</div><button type="button" class="secondary pedido-desc-copy" data-text="${encodeURIComponent(p.descripcion || '')}">Copiar texto</button>${imagenHtml}</div></div></td>
       <td class="vendedor-cell">${p.vendedor}</td>
       <td class="money-cell">${money(p.total)}</td>
       <td class="money-cell">${money(p.abono)}</td>
@@ -2923,7 +3017,7 @@ function renderPedidos(){
     updatePedidosSelectionUI(filtrados);
   });
   document.querySelectorAll('.btn-edit').forEach(b => b.onclick = () => editPedido(b.dataset.id));
-  document.querySelectorAll('.btn-view-info').forEach(b => b.onclick = () => viewPedidoInfo(b.dataset.id));
+  document.querySelectorAll('.btn-view-info, .pedido-desc-btn').forEach(b => b.onclick = () => viewPedidoInfo(b.dataset.id));
   document.querySelectorAll('.btn-delete').forEach(b => b.onclick = () => removePedido(b.dataset.id));
   document.querySelectorAll('.btn-pdf').forEach(b => b.onclick = () => {
     const pedido = pedidos.find(x => x.id === b.dataset.id);
@@ -3053,6 +3147,8 @@ function viewPedidoInfo(id){
     ['Valor pedido', money(p.valorPedido || 0)], ['Delivery', money(p.valorDelivery || 0)], ['Descuento', money(p.descuento || 0)],
     ['Total sin IVA', money(p.total || 0)], ['IVA', money(p.ivaMonto || 0)], ['Total con IVA', money(p.totalConIva || 0)],
     ['Abono', money(p.abono || 0)], ['Saldo', money(p.saldo || 0)],
+        ['Marca comercial', normalizeMarketing(p.origenComercial).marca], ['Canal comercial', normalizeMarketing(p.origenComercial).canal],
+        ['Procedencia', attributionLabel(p.origenComercial)], ['Conciliación marketing', paymentStatus(p)],
     ['Repartidor', p.repartidorNombre || p.repartidorEmail || 'No asignado'],
     ['Fecha y hora de entrega', p.fechaHoraEntrega ? new Date(p.fechaHoraEntrega).toLocaleString('es-CL') : 'No entregado'],
     ['Recibido por', p.recibidoPor || 'No registrado'],
@@ -3076,6 +3172,8 @@ function viewPedidoInfo(id){
       <div class="pa-info-value">${escapeInfoText(value || 'No registrado')}</div>
     </div>`;
   }).join('');
+  const fotos = pedidoPhotoGalleryHtml(p);
+  if (fotos) body.insertAdjacentHTML('beforeend', `<div class="pa-info-item full"><div class="pa-info-label">Imágenes del pedido</div>${fotos}</div>`);
   if (p.formaPagoEntrega === 'Efectivo' && !p.efectivoRendido) {
     body.insertAdjacentHTML('beforeend', `
       <div class="pa-info-item full" style="background:#fff7e8;border-color:#efc27d">
@@ -3205,6 +3303,15 @@ function normalizeCotizacionItems(rawItems, pedidoFallback = null){
 
   return [{ descripcion:'', cantidad:1, valorUnitario:0, total:0 }];
 }
+function fitCotizacionDescription(el){
+  if (!el || !el.clientWidth) return;
+  el.style.setProperty('height','auto','important');
+  el.style.setProperty('max-height','none','important');
+  el.style.setProperty('height',Math.max(86,el.scrollHeight+2)+'px','important');
+}
+function fitCotizacionDescriptions(){
+  document.querySelectorAll('.cot-item-desc').forEach(fitCotizacionDescription);
+}
 function renderCotizacionItemsRows(items = null){
   const body = $('cotizacionItemsBody');
   if (!body) return;
@@ -3218,20 +3325,22 @@ function renderCotizacionItemsRows(items = null){
     : [{ descripcion:'', cantidad:1, valorUnitario:0, total:0 }];
   body.innerHTML = normalized.map((item, index) => `
     <tr class="cotizacion-item-row" data-index="${index}">
-      <td><input type="text" class="cot-item-desc" value="${escapeHtml(item.descripcion || '')}" placeholder="Descripción del producto o servicio"></td>
-      <td><input type="number" class="cot-item-cant" min="0" step="1" value="${Number(item.cantidad || 0)}"></td>
-      <td><input type="text" class="cot-item-unit" inputmode="numeric" value="${formatMoneyInputValue(Number(item.valorUnitario || 0))}" placeholder="0"></td>
-      <td><div class="cotizacion-item-total">${money(Number(item.total || 0))}</div></td>
-      <td class="action-col"><button type="button" class="danger btn-remove-cot-item">Quitar</button></td>
+      <td data-label="Descripción"><textarea rows="2" class="cot-item-desc" aria-label="Descripción del producto o servicio" placeholder="Descripción del producto o servicio">${escapeHtml(item.descripcion || '')}</textarea></td>
+      <td data-label="Cantidad"><input aria-label="Cantidad" type="number" class="cot-item-cant" min="0" step="1" value="${Number(item.cantidad || 0)}"></td>
+      <td data-label="Valor unitario"><input aria-label="Valor unitario" type="text" class="cot-item-unit" inputmode="numeric" value="${formatMoneyInputValue(Number(item.valorUnitario || 0))}" placeholder="0"></td>
+      <td data-label="Total"><div class="cotizacion-item-total">${money(Number(item.total || 0))}</div></td>
+      <td class="action-col" data-label="Acción"><button type="button" class="danger btn-remove-cot-item">Quitar</button></td>
     </tr>`).join('');
 
   document.querySelectorAll('.cot-item-unit').forEach(input => bindMoneyInputFormatting(input.id || (input.id = `cotItemUnit_${Math.random().toString(36).slice(2,8)}`), recalcCotizacionItems));
-  document.querySelectorAll('.cot-item-desc, .cot-item-cant').forEach(input => input.addEventListener('input', recalcCotizacionItems));
+  document.querySelectorAll('.cot-item-desc').forEach(input => input.addEventListener('input', () => {fitCotizacionDescription(input);recalcCotizacionItems();}));
+  document.querySelectorAll('.cot-item-cant').forEach(input => input.addEventListener('input', recalcCotizacionItems));
   document.querySelectorAll('.cot-item-unit').forEach(input => input.addEventListener('input', recalcCotizacionItems));
   document.querySelectorAll('.btn-remove-cot-item').forEach(btn => btn.onclick = () => {
     const rows = Array.from(document.querySelectorAll('#cotizacionItemsBody .cotizacion-item-row'));
     if (rows.length <= 1){
       rows[0].querySelector('.cot-item-desc').value = '';
+      fitCotizacionDescription(rows[0].querySelector('.cot-item-desc'));
       rows[0].querySelector('.cot-item-cant').value = 1;
       rows[0].querySelector('.cot-item-unit').value = formatMoneyInputValue(0);
       recalcCotizacionItems();
@@ -3241,6 +3350,7 @@ function renderCotizacionItemsRows(items = null){
     recalcCotizacionItems();
   });
   recalcCotizacionItems();
+  requestAnimationFrame(fitCotizacionDescriptions);
 }
 function addCotizacionItemRow(data = null){
   // Mantener también las filas vacías visibles. Antes se filtraban y por eso
@@ -3391,16 +3501,18 @@ async function compressEmpresaLogoToDataUrl(file){
   });
 }
 
-const PEDIDO_DRAFT_KEY = 'acrilgrup_pedido_borrador_v1';
-const PEDIDO_DRAFT_FIELDS = ['clienteId','clienteSelector','cliente','telefono','emailCliente','rutCliente','tipoEntrega','direccion','comuna','referencia','condicionesPago','observacionesCotizacion','vigenciaCotizacion','vendedor','fechaIngreso','fechaEntrega','valorDelivery','descuento','aplicaIva','abono','estado'];
+const PEDIDO_DRAFT_KEY = 'acrilgrup_pedido_borrador_v2:';
+const pedidoDraftStorageKey = () => pedidoDraftOwner ? PEDIDO_DRAFT_KEY+encodeURIComponent(pedidoDraftOwner) : '';
+const PEDIDO_DRAFT_FIELDS = ['clienteId','clienteSelector','cliente','telefono','emailCliente','rutCliente','tipoEntrega','direccion','comuna','referencia','condicionesPago','observacionesCotizacion','vigenciaCotizacion','vendedor','fechaIngreso','fechaEntrega','valorDelivery','descuento','aplicaIva','abono','estado','mktMarca','mktCanal','mktFuente','mktHilo','mktFechaContacto','mktCampana','mktAnuncio','mktPost'];
 let pedidoDraftTimer = null;
 function savePedidoDraft(){
-  if ($('pedidoDocId')?.value) return;
+  const key=pedidoDraftStorageKey();
+  if (!key || $('pedidoDocId')?.value) return;
   try {
     const values = {};
     PEDIDO_DRAFT_FIELDS.forEach(id => { if ($(id)) values[id] = $(id).value; });
-    const payload = { fecha:Date.now(), values, items:getCotizacionItemsFromForm(true) };
-    localStorage.setItem(PEDIDO_DRAFT_KEY,JSON.stringify(payload));
+    const payload = { fecha:Date.now(), values, items:getCotizacionItemsFromForm(true), imagenesPedido:readPedidoImages(pedidoPhotoFields()) };
+    localStorage.setItem(key,JSON.stringify(payload));
   } catch (error) { console.warn('No se pudo guardar el borrador automático.',error); }
 }
 function schedulePedidoDraft(){
@@ -3409,16 +3521,18 @@ function schedulePedidoDraft(){
 }
 function clearPedidoDraft(){
   clearTimeout(pedidoDraftTimer);
-  localStorage.removeItem(PEDIDO_DRAFT_KEY);
+  const key=pedidoDraftStorageKey();if(key)localStorage.removeItem(key);
 }
 function restorePedidoDraft(){
   try {
-    const raw = localStorage.getItem(PEDIDO_DRAFT_KEY);
+    const key=pedidoDraftStorageKey();if(!key)return false;
+    const raw = localStorage.getItem(key);
     if (!raw) return false;
     const draft = JSON.parse(raw);
     if (!draft?.fecha || Date.now() - Number(draft.fecha) > 7*24*60*60*1000) { clearPedidoDraft(); return false; }
     Object.entries(draft.values || {}).forEach(([id,value]) => { if ($(id)) $(id).value = value ?? ''; });
     if (Array.isArray(draft.items) && draft.items.length) renderCotizacionItemsRows(draft.items);
+    resetPedidoPhotos(Array.isArray(draft.imagenesPedido) ? draft.imagenesPedido : []);
     calcPedidoForm();
     if (draft.values?.cliente || draft.items?.some(item => item.descripcion)) setStatus('Se recuperó automáticamente el borrador que estabas preparando.','ok');
     return true;
@@ -3427,6 +3541,7 @@ function restorePedidoDraft(){
 
 function resetPedidoForm(){
   $('pedidoForm').reset();
+      fillMarketingForm(null);
   $('pedidoDocId').value = '';
   if ($('clienteId')) $('clienteId').value = '';
   if ($('clienteSelector')) $('clienteSelector').value = '';
@@ -3437,12 +3552,67 @@ function resetPedidoForm(){
   setMoneyInputValue('valorPedido', 0); setMoneyInputValue('valorDelivery', 0); setMoneyInputValue('abono', 0); $('descuento').value = 0;
   $('aplicaIva').value = 'false'; $('montoIva').value = ''; $('totalConIva').value = '';
   $('estado').value = 'Agendado'; $('tipoEntrega').value = 'Retiro'; $('vigenciaCotizacion').value = 5; $('cliente').value=''; $('telefono').value=''; if ($('emailCliente')) $('emailCliente').value=''; $('direccion').value=''; $('comuna').value=''; $('referencia').value=''; $('rutCliente').value = ''; $('observacionesCotizacion').value = ''; $('condicionesPago').value = '';
-  $('imagenPedidoData').value = '';
-  $('imagenPedidoFile').value = '';
-  updateImagePreview('');
+  resetPedidoPhotos([]);
   renderCotizacionItemsRows([{ descripcion:'', cantidad:1, valorUnitario:0, total:0 }]);
   calcPedidoForm();
 }
+    const marketingFieldMap = {marca:'mktMarca',canal:'mktCanal',fuente:'mktFuente',hilo:'mktHilo',fechaContacto:'mktFechaContacto',campanaId:'mktCampana',anuncioId:'mktAnuncio',publicacion:'mktPost'};
+    function readMarketingForm(){
+      const raw=Object.fromEntries(Object.entries(marketingFieldMap).map(([k,id])=>[k,$(id)?.value||'']));
+      return normalizeMarketing(raw);
+    }
+    function fillMarketingForm(raw){
+      const a=normalizeMarketing(raw); Object.entries(marketingFieldMap).forEach(([k,id])=>{if($(id)) $(id).value=a[k];});
+    }
+    function validateMarketingForm(id, data){
+      const raw=Object.fromEntries(Object.entries(marketingFieldMap).map(([k,field])=>[k,$(field)?.value?.trim()||'']));
+      const clean=normalizeMarketing(raw);
+      for(const key of ['hilo','fechaContacto','campanaId','anuncioId','publicacion']){
+        if(raw[key] && raw[key]!==clean[key]){setStatus('Revisa el origen comercial: identificadores válidos y procedencia pagada para campaña/anuncio/publicación.','warn'); return false;}
+      }
+      const collision=pedidos.find(p=>p.id!==id && p.estado!=='Cancelado' && sameOpportunity(p.origenComercial,data.origenComercial));
+      if(collision && !confirm('Esta conversación ya está vinculada al pedido '+String(collision.numeroPedido)+'. ¿Es realmente otro pedido independiente?')) return false;
+      return true;
+    }
+    function exportMarketing(){
+      if(!marketingReadAllowed || !currentUser){setStatus('Rol de lectura de marketing requerido.','warn');return;}
+      let content; try{content=marketingCsv(getReportePedidosFiltrados());}catch(error){setStatus('No se exportó: '+String(error.message||error),'warn');return;}
+      const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download='acrilgrup-marketing-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      if($('mktExportStatus')) $('mktExportStatus').textContent='Archivo de solo lectura generado. Los abonos y saldos son importes registrados; conciliación manual se distingue por separado.';
+    }
+    async function reconcileMarketingPayment(){
+      if(!marketingWriteAllowed || !currentUser || !cloudReady){setStatus('Rol de administración de marketing requerido.','warn');return;}
+      const n=prompt('Folio de pedido a conciliar (solo tras comprobar el pago real).');
+      if(n===null)return;
+      const p=pedidos.find(row=>String(row.numeroPedido)===String(n).trim());
+      if(!p){setStatus('Folio no encontrado.','warn');return;}
+      const gross=orderGross(p);
+      if(!canVerifyFullPayment(p,gross)){setStatus('Requiere un pedido no cancelado, no cotización, con saldo registrado cero e importe válido.','warn');return;}
+      if(paymentStatus(p)==='pagado_conciliado_manualmente'){setStatus('Ya existe conciliación válida de este folio.','ok');return;}
+      const raw=prompt('Monto TOTAL efectivamente comprobado en los registros de pago (CLP, solo dígitos).');
+      if(raw===null)return;
+      if(!/^\d+$/.test(raw.trim()) || Number(raw)!==gross){setStatus('El importe comprobado no coincide; no se guardó conciliación.','warn');return;}
+      if(!confirm('Confirmo que he comprobado el pago total del pedido '+p.numeroPedido+' por '+money(gross)+' CLP. Solo guardar la marca de conciliación, sin cambiar estado ni saldo.'))return;
+      try{
+        const pedidoRef=doc(db,'pedidos',p.id);
+        const result=await runTransaction(db,async transaction=>{
+          const snap=await transaction.get(pedidoRef);
+          if(!snap.exists())throw new Error('Pedido no encontrado.');
+          const actual=snap.data();
+          if(!canVerifyFullPayment(actual,gross))throw new Error('Cambió el estado, saldo o importe; volver a comprobar.');
+          if(paymentStatus(actual)==='pagado_conciliado_manualmente')return false;
+          transaction.update(pedidoRef,{marketingPagoVerificado:{monto:gross,fecha:new Date().toISOString(),responsable:currentUser,metodo:'comprobacion_manual'}});
+          return true;
+        });
+        await waitForPendingWrites(db);setStatus(result?'Conciliación comercial guardada; montos y estado intactos.':'Ya estaba conciliado.','ok');
+      }catch(error){setStatus('No se guardó conciliación: '+String(error.message||error),'warn');}
+    }
+    async function runExplicitDataMaintenance(){
+      if(!marketingWriteAllowed || !currentUser || !cloudReady)return;
+      if(!confirm('Inicializar registros faltantes y migrar clientes históricos. Esto puede crear registros de clientes, pero NO reprograma fechas ni modifica pedidos. ¿Continuar?')) return;
+      try{await ensureInitialData();await loadAllFromCloud();await ensureClientesFromPedidos();await loadAllFromCloud();setStatus('Mantenimiento solicitado ejecutado; fechas intactas.','ok');}catch(error){setStatus('Mantenimiento incompleto: '+String(error.message||error),'warn');}
+    }
 function buildPedido(){
   const items = getCotizacionItemsFromForm();
   const subtotalItems = items.reduce((acc, item) => acc + Number(item.total || 0), 0);
@@ -3471,8 +3641,9 @@ function buildPedido(){
     condicionesPago:$('condicionesPago').value.trim(),
     observacionesCotizacion:$('observacionesCotizacion').value.trim(),
     vigenciaCotizacion:Number($('vigenciaCotizacion').value || 5),
-    imagenPedido:$('imagenPedidoData').value || '',
+    ...pedidoPhotoFields(),
     vendedor:$('vendedor').value,
+        origenComercial:readMarketingForm(),
     fechaIngreso:$('fechaIngreso').value,
     fechaEntrega:$('fechaEntrega').value,
     valorPedido,
@@ -3495,6 +3666,8 @@ async function savePedido(e){
   if (submitBtn?.disabled) return;
   const id = $('pedidoDocId').value;
   const data = buildPedido();
+  if (!validatePedidoPhotoBudget(id,data)) return;
+      if (!validateMarketingForm(id,data)) return;
   if (!data.cliente || !data.fechaIngreso || !data.fechaEntrega){ setStatus('Completa los datos obligatorios del cliente y del pedido.','warn'); return; }
   if (data.rutCliente && !isValidRutCL(data.rutCliente)){ setStatus('El RUT del cliente no es válido.','warn'); return; }
   if (!data.items.length || !data.items.some(item => String(item.descripcion || '').trim())){ setStatus('Agrega al menos un ítem con descripción en el detalle de la cotización.','warn'); return; }
@@ -3506,6 +3679,7 @@ async function savePedido(e){
       const old = pedidos.find(p => p.id === id);
       if (!old) return;
       if (LOCKED_STATES.includes(old.estado)){ setStatus('Ese pedido está cerrado y no puede editarse.','bad'); return; }
+      if(old.marketingPagoVerificado && (orderGross(old)!==orderGross(data) || Number(old.saldo)!==Number(data.saldo) || Number(old.abono)!==Number(data.abono) || ['Cotización','Cancelado'].includes(data.estado))) data.marketingPagoVerificado=null;
       await updateDoc(doc(db,'pedidos',id), data);
       setStatus(`Pedido actualizado y cliente ${clienteResult.creado ? 'creado' : 'vinculado'} automáticamente.`,'ok');
     } else {
@@ -3537,7 +3711,8 @@ function editPedido(id){
     $('clienteId').value = p.clienteId || '';
     if ($('clienteSelector')) $('clienteSelector').value = p.clienteId || '';
   }
-  $('cliente').value=p.cliente; $('telefono').value=p.telefono; if ($('emailCliente')) $('emailCliente').value=p.emailCliente || clienteRegistro?.email || ''; $('rutCliente').value=p.rutCliente || ''; $('tipoEntrega').value=p.tipoEntrega; $('direccion').value=p.direccion; $('comuna').value=p.comuna; $('referencia').value=p.referencia; $('descripcion').value=p.descripcion; $('observacionesCotizacion').value=p.observacionesCotizacion || ''; $('vigenciaCotizacion').value=Number(p.vigenciaCotizacion || 5); $('condicionesPago').value=p.condicionesPago || ''; $('imagenPedidoData').value=p.imagenPedido || ''; updateImagePreview(p.imagenPedido || ''); $('vendedor').value=p.vendedor; $('fechaIngreso').value=p.fechaIngreso; $('fechaEntrega').value=p.fechaEntrega; renderCotizacionItemsRows(normalizeCotizacionItems(p.items, p)); setMoneyInputValue('valorPedido', p.valorPedido); setMoneyInputValue('valorDelivery', p.valorDelivery); $('aplicaIva').value=(p.aplicaIva ? 'true' : 'false'); $('montoIva').value=Number(p.ivaMonto||0) ? formatMoneyInputValue(Number(p.ivaMonto||0)) : ''; $('totalConIva').value=(p.aplicaIva ? formatMoneyInputValue(Number(p.totalConIva||((Number(p.total||0)+Number(p.ivaMonto||0))))) : ''); setMoneyInputValue('abono', p.abono); $('descuento').value=Number(p.descuentoPct ?? (Number(p.valorPedido||0)>0 ? Math.round((Number(p.descuento||0)*100)/Number(p.valorPedido||0)) : 0)); $('estado').value=p.estado;
+  $('cliente').value=p.cliente; $('telefono').value=p.telefono; if ($('emailCliente')) $('emailCliente').value=p.emailCliente || clienteRegistro?.email || ''; $('rutCliente').value=p.rutCliente || ''; $('tipoEntrega').value=p.tipoEntrega; $('direccion').value=p.direccion; $('comuna').value=p.comuna; $('referencia').value=p.referencia; $('descripcion').value=p.descripcion; $('observacionesCotizacion').value=p.observacionesCotizacion || ''; $('vigenciaCotizacion').value=Number(p.vigenciaCotizacion || 5); $('condicionesPago').value=p.condicionesPago || ''; resetPedidoPhotos(readPedidoImages(p)); $('vendedor').value=p.vendedor; $('fechaIngreso').value=p.fechaIngreso; $('fechaEntrega').value=p.fechaEntrega; renderCotizacionItemsRows(normalizeCotizacionItems(p.items, p)); setMoneyInputValue('valorPedido', p.valorPedido); setMoneyInputValue('valorDelivery', p.valorDelivery); $('aplicaIva').value=(p.aplicaIva ? 'true' : 'false'); $('montoIva').value=Number(p.ivaMonto||0) ? formatMoneyInputValue(Number(p.ivaMonto||0)) : ''; $('totalConIva').value=(p.aplicaIva ? formatMoneyInputValue(Number(p.totalConIva||((Number(p.total||0)+Number(p.ivaMonto||0))))) : ''); setMoneyInputValue('abono', p.abono); $('descuento').value=Number(p.descuentoPct ?? (Number(p.valorPedido||0)>0 ? Math.round((Number(p.descuento||0)*100)/Number(p.valorPedido||0)) : 0)); $('estado').value=p.estado;
+      fillMarketingForm(p.origenComercial);
   calcPedidoForm(); $('btnCancelarEdicion').classList.remove('hidden'); switchPage('nuevoPedidoPage');
 }
 async function removePedido(id){
@@ -3556,6 +3731,7 @@ async function quickUpdatePedidoEstado(id, nuevoEstado){
   if (pedido.estado === nuevoEstado){ setStatus('Ese pedido ya tiene ese estado.','warn'); return; }
 
   const payload = { estado: nuevoEstado };
+  if(['Cotización','Cancelado'].includes(nuevoEstado) && pedido.marketingPagoVerificado) payload.marketingPagoVerificado=null;
 
   await updateDoc(doc(db,'pedidos',id), payload);
   await loadAllFromCloud();
@@ -3693,6 +3869,10 @@ async function descargarCotizacionDesdeFormulario(){
   if (quoteBtn?.disabled) return;
   const id = $('pedidoDocId').value;
   const data = buildPedidoFromFormForQuote();
+  if (!validatePedidoPhotoBudget(id,data)) return;
+      const existing = id ? pedidos.find(p=>p.id===id) : null;
+      if(id && (!existing || existing.estado!=='Cotización')){setStatus('No se convierte un pedido confirmado en cotización al descargar. Usa el PDF de la orden existente.','warn');return;}
+      if (!validateMarketingForm(id,data)) return;
   if (!data.cliente){ setStatus('Completa al menos el cliente para descargar la cotización.','warn'); return; }
   if (data.rutCliente && !isValidRutCL(data.rutCliente)){ setStatus('El RUT del cliente no es válido.','warn'); return; }
   if (!data.items.length || !data.items.some(item => String(item.descripcion || '').trim())){ setStatus('Agrega al menos un ítem con descripción antes de descargar la cotización.','warn'); return; }
@@ -3724,7 +3904,7 @@ async function descargarCotizacionDesdeFormulario(){
     console.error(error);
     setStatus(`No se pudo guardar la cotización. ${error?.message || ''}`.trim(),'bad');
   } finally {
-    if (quoteBtn) { quoteBtn.disabled = false; quoteBtn.textContent = quoteBtn.dataset.originalText || 'Descargar cotización'; }
+    if (quoteBtn) { quoteBtn.disabled = false; quoteBtn.textContent = quoteBtn.dataset.originalText || 'Guardar y descargar cotización'; }
   }
 }
 
@@ -4290,41 +4470,106 @@ function updateMultiEstadoLabel(){
   const estados = getSelectedEstados();
   $('multiEstadoBtn').textContent = !estados.length ? 'Todos' : estados.length <= 2 ? estados.join(', ') : `${estados.length} estados seleccionados`;
 }
-async function compressImageToDataUrl(file){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const maxW = 900, maxH = 900;
-        let { width, height } = img;
-        const ratio = Math.min(maxW / width, maxH / height, 1);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.72));
-      };
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+// Pedido: se conserva la primera imagen en el campo legado sin duplicarla.
+// Firestore tiene un límite de 1 MiB por documento. Las nuevas fotos ocupan
+// máximo 660.000 caracteres ASCII, dejando espacio para detalle y movimientos.
+const PEDIDO_PHOTO_MAX_COUNT = 6;
+const PEDIDO_PHOTO_MAX_LENGTH = 110000;
+const PEDIDO_PHOTO_TOTAL_LENGTH = 660000;
+const PEDIDO_DOC_BUDGET = 850000;
+let pedidoPhotoGeneration = 0, pedidoPhotoBusy = false;
+function readPedidoImages(p){
+  const first = typeof p?.imagenPedido === 'string' && p.imagenPedido ? [p.imagenPedido] : [];
+  return first.concat(Array.isArray(p?.imagenesPedidoAdicionales) ? p.imagenesPedidoAdicionales.filter(v=>typeof v==='string' && v) : []);
 }
-function updateImagePreview(src){
-  const box = $('imagenPreviewBox');
-  const img = $('imagenPreview');
-  if (src){
-    img.src = src;
-    box.classList.add('visible');
-  } else {
-    img.removeAttribute('src');
-    box.classList.remove('visible');
-  }
+function pedidoPhotoFields(){
+  let extras=[];
+  try { const parsed = JSON.parse($('imagenesPedidoAdicionalesData')?.value || '[]'); if (Array.isArray(parsed)) extras=parsed.filter(v=>typeof v==='string' && v); }
+  catch { /* campo interno; no se evalúa contenido como código */ }
+  return {imagenPedido:$('imagenPedidoData')?.value || '', imagenesPedidoAdicionales:extras};
+}
+const pedidoPhotoLength = photos => photos.reduce((n,img)=>n+img.length,0);
+function safePedidoPhotoSrc(value){
+  // Solo data URLs raster; una referencia antigua desconocida se conserva sin cargar HTML ni scripts externos.
+  return typeof value==='string' && /^data:image\/(?:jpeg|png|webp|gif|bmp|avif);base64,[A-Za-z0-9+/=]+$/i.test(value) ? value : '';
+}
+function pedidoPhotoGalleryHtml(p){
+  const photos=readPedidoImages(p);
+  if(!photos.length) return '';
+  return `<div class="pedido-image-wrap" aria-label="Imágenes adjuntas">${photos.map((value,i)=>{
+    const src=safePedidoPhotoSrc(value);
+    if(!src) return `<figure><figcaption>Imagen ${i+1}: referencia antigua no compatible.</figcaption></figure>`;
+    const ext=src.match(/^data:image\/([a-z]+);/i)?.[1]||'jpeg';
+    return `<figure><a href="${src}" download="pedido-imagen-${i+1}.${ext}" title="Descargar imagen ${i+1}"><img src="${src}" alt="Imagen ${i+1} del pedido" class="pedido-image-thumb" loading="lazy"></a><figcaption>Imagen ${i+1} · clic para descargar</figcaption></figure>`;
+  }).join('')}</div>`;
+}
+function updateImagePreview(){
+  const photos=readPedidoImages(pedidoPhotoFields()),box=$('imagenPreviewBox');
+  if($('imagenPedidoCount')) $('imagenPedidoCount').textContent=pedidoPhotoBusy ? 'Comprimiendo imágenes…' : `${photos.length} de ${PEDIDO_PHOTO_MAX_COUNT} imágenes`;
+  if(!box) return;
+  box.innerHTML=photos.map((value,i)=>{
+    const src=safePedidoPhotoSrc(value);
+    return `<div class="image-preview-card">${src?`<img alt="Vista previa ${i+1}" src="${src}">`:'<div class="pedido-image-empty">Referencia antigua (se conserva).</div>'}<span>Imagen ${i+1}</span><button type="button" class="danger" data-remove-pedido-image="${i}" aria-label="Quitar imagen ${i+1}" ${pedidoPhotoBusy?'disabled':''}>Quitar</button></div>`;
+  }).join('');
+  box.classList.toggle('visible', photos.length>0);
+}
+function setPedidoPhotos(values){
+  const photos=(Array.isArray(values)?values:[]).filter(v=>typeof v==='string'&&v);
+  $('imagenPedidoData').value=photos[0]||'';
+  $('imagenesPedidoAdicionalesData').value=JSON.stringify(photos.slice(1));
+  updateImagePreview();
+}
+function resetPedidoPhotos(values=[]){
+  // Descarta el resultado tardío si se cambió de orden mientras comprimía.
+  pedidoPhotoGeneration++; pedidoPhotoBusy=false;
+  const input=$('imagenPedidoFile');if(input){input.value='';input.disabled=false;}
+  setPedidoPhotos(values);
+}
+function validatePedidoPhotoBudget(id,data){
+  if(pedidoPhotoBusy){ setStatus('Espera a que terminen de comprimirse las imágenes antes de guardar.','warn'); return false; }
+  const current=readPedidoImages(data),old=id?pedidos.find(p=>p.id===id):null,previous=readPedidoImages(old);
+  const same=current.length===previous.length&&current.every((v,i)=>v===previous[i]);
+  const reduced=current.every(v=>previous.includes(v))&&pedidoPhotoLength(current)<=pedidoPhotoLength(previous);
+  // Se permite conservar o reducir fotos históricas incluso si superan los límites de nuevas imágenes.
+  if(same||reduced)return true;
+  if(current.length>PEDIDO_PHOTO_MAX_COUNT||pedidoPhotoLength(current)>PEDIDO_PHOTO_TOTAL_LENGTH){setStatus('Las imágenes superan el límite. Quita una o más imágenes antes de guardar.','warn');return false;}
+  const merged={...(old||{}),...data};
+  if(new TextEncoder().encode(JSON.stringify(merged)).length>PEDIDO_DOC_BUDGET){setStatus('El pedido es demasiado grande para guardarlo con estas imágenes. Quita una o más imágenes.','warn');return false;}
+  return true;
+}
+async function compressImageToDataUrl(file,budget=PEDIDO_PHOTO_MAX_LENGTH){
+  if(!file||file.size>20*1024*1024||file.type==='image/svg+xml') throw new Error('Imagen demasiado grande o formato no compatible.');
+  if(budget<20000) throw new Error('No queda espacio suficiente para otra imagen.');
+  const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('No se pudo leer la imagen.'));reader.readAsDataURL(file);});
+  const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Formato de imagen no compatible.'));image.src=raw;});
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  if(!iw||!ih) throw new Error('Imagen vacía.');
+  const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');
+  if(!ctx) throw new Error('No se pudo preparar la imagen.');
+  try{
+    for(const max of [1200,1050,900,750,600,450,320]){
+      const ratio=Math.min(max/iw,max/ih,1);canvas.width=Math.max(1,Math.round(iw*ratio));canvas.height=Math.max(1,Math.round(ih*ratio));
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(const quality of [.82,.70,.58,.46]){const url=canvas.toDataURL('image/jpeg',quality);if(safePedidoPhotoSrc(url)&&url.length<=budget) return url;}
+    }
+  }finally{canvas.width=0;canvas.height=0;}
+  throw new Error('No se pudo comprimir dentro del espacio permitido.');
+}
+async function attachPedidoPhotos(e){
+  const input=e.target,files=Array.from(input.files||[]);input.value='';if(!files.length||pedidoPhotoBusy)return;
+  const generation=pedidoPhotoGeneration;pedidoPhotoBusy=true;input.disabled=true;updateImagePreview();
+  const photos=readPedidoImages(pedidoPhotoFields());let added=0,skipped=0;
+  try{
+    for(const file of files){
+      if(photos.length>=PEDIDO_PHOTO_MAX_COUNT){skipped++;continue;}
+      const budget=Math.min(PEDIDO_PHOTO_MAX_LENGTH,PEDIDO_PHOTO_TOTAL_LENGTH-pedidoPhotoLength(photos));
+      try{const url=await compressImageToDataUrl(file,budget);if(generation!==pedidoPhotoGeneration)return;if(photos.includes(url)){skipped++;continue;}photos.push(url);added++;}catch{if(generation!==pedidoPhotoGeneration)return;skipped++;}
+    }
+    if(generation!==pedidoPhotoGeneration)return;
+    setPedidoPhotos(photos);schedulePedidoDraft();
+    if(skipped)setStatus(`${added} imagen(es) añadida(s); ${skipped} omitida(s) por límite, tamaño, formato no compatible o repetición.`,'warn');
+    else setStatus(`${added} imagen(es) adjuntada(s) al pedido.`,'ok');
+  }finally{if(generation===pedidoPhotoGeneration){pedidoPhotoBusy=false;input.disabled=false;updateImagePreview();}}
 }
 async function login(){
   const email = $('loginEmail').value.trim().toLowerCase();
@@ -4364,6 +4609,7 @@ async function logout(){
     console.error(error);
   }
 
+  clearTimeout(pedidoDraftTimer);pedidoDraftOwner='';resetPedidoForm();
   currentUser = null;
   isAdmin = false;
   $('appView').classList.add('hidden');
@@ -4646,6 +4892,12 @@ function bindAsistentePA(){
 
 function bind(){
   document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchPage(b.dataset.page));
+  window.addEventListener('resize', () => requestAnimationFrame(fitCotizacionDescriptions));
+  const descriptionBox = document.querySelector('.cotizacion-items-box');
+  if (descriptionBox && typeof ResizeObserver !== 'undefined') {
+    let lastDescriptionWidth = 0;
+    new ResizeObserver(entries => { const w = entries[0]?.contentRect.width || 0; if (w && w !== lastDescriptionWidth) {lastDescriptionWidth = w;requestAnimationFrame(fitCotizacionDescriptions);} }).observe(descriptionBox);
+  }
   $('loginBtn').onclick = login;
   $('logoutBtn').onclick = logout;
   $('btnIrNuevoPedido').onclick = () => { resetPedidoForm(); switchPage('nuevoPedidoPage'); };
@@ -4713,6 +4965,10 @@ function bind(){
     updateEmpresaLogoPreview('');
   };
   $('btnDescargarCotizacion').onclick = descargarCotizacionDesdeFormulario;
+    $('btnExportMarketing').onclick = exportMarketing;
+    $('btnConciliarMarketing').onclick = reconcileMarketingPayment;
+    $('btnMantenimientoDatos').onclick = runExplicitDataMaintenance;
+  syncMarketingAccessUI();
   $('gastoForm').addEventListener('submit', saveGasto);
   $('vendedorForm').addEventListener('submit', saveVendedor);
   $('btnCancelarEdicion').onclick = () => { resetPedidoForm(); switchPage('pedidosPage'); };
@@ -4751,23 +5007,12 @@ function bind(){
     const wrap = $('multiEstadoFiltro');
     if (wrap && !wrap.contains(e.target)) wrap.classList.remove('open');
   });
-  $('imagenPedidoFile').addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const dataUrl = await compressImageToDataUrl(file);
-      $('imagenPedidoData').value = dataUrl;
-      updateImagePreview(dataUrl);
-      setStatus('Imagen adjuntada al pedido.', 'ok');
-    } catch {
-      setStatus('No se pudo procesar la imagen.', 'bad');
-    }
+  $('imagenPedidoFile').addEventListener('change', attachPedidoPhotos);
+  $('imagenPreviewBox').addEventListener('click', e => {
+    const remove=e.target.closest('[data-remove-pedido-image]'); if(!remove||pedidoPhotoBusy)return;
+    const photos=readPedidoImages(pedidoPhotoFields()),i=Number(remove.dataset.removePedidoImage);
+    if(Number.isInteger(i)&&i>=0&&i<photos.length){photos.splice(i,1);setPedidoPhotos(photos);schedulePedidoDraft();}
   });
-  $('btnQuitarImagen').onclick = () => {
-    $('imagenPedidoData').value = '';
-    $('imagenPedidoFile').value = '';
-    updateImagePreview('');
-  };
   $('btnCalcularComision').onclick = calcComision;
   if ($('btnGenerarReporte')) $('btnGenerarReporte').onclick = renderReportes;
   if ($('repartidorForm')) $('repartidorForm').onsubmit = guardarRepartidor;
@@ -4803,7 +5048,6 @@ loadClientesUI();
 renderClientes();
 updateMultiEstadoLabel();
 setDefaultDates();
-restorePedidoDraft();
 applyGlobalPeriod(getCurrentMonthRange(), { resetExtras: true });
 if ($('repartidorDesde')) $('repartidorDesde').value = $('reporteDesde')?.value || '';
 if ($('repartidorHasta')) $('repartidorHasta').value = $('reporteHasta')?.value || '';
